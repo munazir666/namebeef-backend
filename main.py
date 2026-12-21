@@ -79,7 +79,10 @@ class ComparisonResponse(BaseModel):
 
 app = FastAPI(title="NameBeef API")
 
-
+@app.get("/")
+def root():
+    return {"status": "ok", "message": "namebeef-backend is running"}
+    
 def _error_response(status_code: int, message: str) -> JSONResponse:
     return JSONResponse(status_code=status_code, content={"error": message})
 
